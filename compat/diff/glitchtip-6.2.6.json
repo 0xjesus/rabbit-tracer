@@ -1,0 +1,1537 @@
+{
+ "base": "http://127.0.0.1:7289",
+ "cases": {
+  "api_root_bad_token": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/"
+   },
+   "response": {
+    "body_json": {
+     "auth": null,
+     "user": null,
+     "version": "0"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "api_root_no_token": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/"
+   },
+   "response": {
+    "body_json": {
+     "auth": null,
+     "user": null,
+     "version": "0"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "api_root_with_token": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/"
+   },
+   "response": {
+    "body_json": {
+     "auth": {
+      "created": "2026-12-06T23:49:23.780Z",
+      "id": 1,
+      "label": "bench",
+      "scopes": [
+       "project:read",
+       "project:write",
+       "project:admin",
+       "project:releases",
+       "team:read",
+       "team:write",
+       "team:admin",
+       "event:read",
+       "event:write",
+       "event:admin",
+       "org:read",
+       "org:write",
+       "org:admin",
+       "member:read",
+       "member:write",
+       "member:admin"
+      ],
+      "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "user": {
+      "dateJoined": "2026-12-06T23:49:22.290Z",
+      "email": "bench@example.com",
+      "hasPasswordAuth": true,
+      "id": "1",
+      "identities": [],
+      "isActive": true,
+      "isSuperuser": true,
+      "lastLogin": "2026-12-07T00:36:48.559Z",
+      "name": "",
+      "options": {
+       "clock24Hours": null,
+       "language": null,
+       "preferredTheme": null,
+       "stacktraceOrder": null,
+       "timezone": null
+      },
+      "username": "bench@example.com"
+     },
+     "version": "0"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "api_tokens": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/api-tokens/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Unauthorized"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 401
+   }
+  },
+  "bulk_update_issues": {
+   "request": {
+    "method": "PUT",
+    "path": "/api/0/projects/bench/bench/issues/?id=556"
+   },
+   "response": {
+    "body_json": null,
+    "body_text": "Method not allowed",
+    "headers": {
+     "allow": "GET",
+     "content-type": "text/html; charset=utf-8"
+    },
+    "status": 405
+   }
+  },
+  "chunk_upload_options": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/organizations/bench/chunk-upload/"
+   },
+   "response": {
+    "body_json": {
+     "accept": [
+      "debug_files",
+      "release_files",
+      "pdbs",
+      "sources",
+      "artifact_bundles",
+      "proguard"
+     ],
+     "chunkSize": 33554432,
+     "chunksPerRequest": 1,
+     "compression": [
+      "gzip"
+     ],
+     "concurrency": 1,
+     "hashAlgorithm": "sha1",
+     "maxFileSize": 2147483648,
+     "maxRequestSize": 33554432,
+     "url": "http://localhost:7289/api/0/organizations/bench/chunk-upload"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "envelope_bad_gzip": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "envelope_bad_header_json": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "envelope_br": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05fe"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_cors_post": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05e9"
+    },
+    "body_text": null,
+    "headers": {
+     "access-control-allow-origin": "*",
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_cors_preflight": {
+   "request": {
+    "method": "OPTIONS",
+    "path": "/api/1/envelope/"
+   },
+   "response": {
+    "body_json": null,
+    "body_text": "",
+    "headers": {
+     "access-control-allow-headers": "accept, authorization, content-type, user-agent, x-csrftoken, x-requested-with, x-sentry-auth, baggage, sentry-trace",
+     "access-control-allow-methods": "DELETE, GET, OPTIONS, PATCH, POST, PUT",
+     "access-control-allow-origin": "*",
+     "access-control-max-age": "86400",
+     "content-type": "text/html; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "envelope_deflate": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05fd"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_dsn_in_header_only": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Denied"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 403
+   }
+  },
+  "envelope_empty_body": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "envelope_gzip": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05fc"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_gzip_without_header": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "envelope_header_only": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05d8"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_ignored_items": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_length_negative": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "envelope_length_ok": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05d9"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_length_too_big": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05da"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_malformed_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=nothex"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid DSN"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 403
+   }
+  },
+  "envelope_no_auth": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Denied"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 403
+   }
+  },
+  "envelope_no_event_id_header": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_no_trailing_slash": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Method not allowed"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 405
+   }
+  },
+  "envelope_ok_query": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05d4"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_ok_x_sentry_auth": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05d5"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_oversized_6mib": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": null,
+    "body_text": "decompressed envelope exceeded the configured size limit",
+    "headers": {
+     "content-type": "text/html; charset=utf-8"
+    },
+    "status": 413
+   }
+  },
+  "envelope_unknown_item_first": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05db"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "envelope_unknown_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=ffffffffffffffffffffffffffffffff"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Denied"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 403
+   }
+  },
+  "envelope_wrong_project": {
+   "request": {
+    "method": "POST",
+    "path": "/api/999/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Denied"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 403
+   }
+  },
+  "envelope_zstd": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05ff"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_dsn_bool": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_event_id_bad": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_event_id_blank": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_event_id_braced": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05f3"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_event_id_dashed": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "id": "0000000000000000000001a24f4c05f2"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_event_id_number": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_non_object": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_sdk_packages_object": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_sdk_string": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_sdk_without_version": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_sent_at_date_only": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_sent_at_garbage": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_sent_at_null": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid envelope header"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 400
+   }
+  },
+  "hdr_sent_at_number": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "hdr_sent_at_numeric_string": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/envelope/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {},
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json"
+    },
+    "status": 200
+   }
+  },
+  "issue_detail": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/issues/556/"
+   },
+   "response": {
+    "body_json": {
+     "assignedTo": null,
+     "count": "1",
+     "culprit": "",
+     "firstRelease": null,
+     "firstSeen": "2026-12-07T06:58:33.133Z",
+     "id": "556",
+     "lastRelease": null,
+     "lastSeen": "2026-12-07T06:58:33.133Z",
+     "level": "error",
+     "logger": null,
+     "matchingEventId": null,
+     "metadata": {
+      "type": "ProbeError",
+      "value": "probe 1796626712041"
+     },
+     "numComments": 0,
+     "permalink": "http://localhost:7289/bench/issues/556",
+     "project": {
+      "id": "1",
+      "name": "bench",
+      "platform": null,
+      "slug": "bench"
+     },
+     "shareId": null,
+     "shortId": "BENCH-HC",
+     "stats": {
+      "24h": []
+     },
+     "status": "unresolved",
+     "statusDetails": {},
+     "subscriptionDetails": null,
+     "title": "ProbeError: probe 1796626712041",
+     "type": "error",
+     "userCount": 0,
+     "userReportCount": 0
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "issue_events_list": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/issues/556/events/?limit=1"
+   },
+   "response": {
+    "body_json": [
+     {
+      "context": null,
+      "contexts": null,
+      "culprit": "",
+      "date_created": "2026-12-07T06:58:33.133Z",
+      "date_received": "2026-12-07T06:58:33.133Z",
+      "dist": null,
+      "entries": [
+       {
+        "data": {
+         "hasSystemFrames": false,
+         "values": [
+          {
+           "type": "ProbeError",
+           "value": "probe 1796626712041"
+          }
+         ]
+        },
+        "type": "exception"
+       }
+      ],
+      "errors": null,
+      "event_id": "0000000000000000000001a24f4c05e9",
+      "group_id": "556",
+      "id": "01a24f4c0a2d78dc8f1d129f4e4cc840",
+      "message": "ProbeError: probe 1796626712041",
+      "metadata": {
+       "type": "ProbeError",
+       "value": "probe 1796626712041"
+      },
+      "packages": null,
+      "platform": "node",
+      "project_id": 1,
+      "sdk": null,
+      "tags": [],
+      "title": "ProbeError: probe 1796626712041",
+      "type": "error",
+      "user": null
+     }
+    ],
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "link": "{'<http://127.0.0.1:7289/api/0/issues/556/events/?limit=1>; rel=\"previous\"; results=\"false\", <http://127.0.0.1:7289/api/0/issues/556/events/?limit=1>; rel=\"next\"; results=\"false\"'}",
+     "x-hits": "1",
+     "x-max-hits": "1000"
+    },
+    "status": 200
+   }
+  },
+  "issue_events_list_org": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/organizations/bench/issues/556/events/?limit=1"
+   },
+   "response": {
+    "body_json": [
+     {
+      "context": null,
+      "contexts": null,
+      "culprit": "",
+      "date_created": "2026-12-07T06:58:33.133Z",
+      "date_received": "2026-12-07T06:58:33.133Z",
+      "dist": null,
+      "entries": [
+       {
+        "data": {
+         "hasSystemFrames": false,
+         "values": [
+          {
+           "type": "ProbeError",
+           "value": "probe 1796626712041"
+          }
+         ]
+        },
+        "type": "exception"
+       }
+      ],
+      "errors": null,
+      "event_id": "0000000000000000000001a24f4c05e9",
+      "group_id": "556",
+      "id": "01a24f4c0a2d78dc8f1d129f4e4cc840",
+      "message": "ProbeError: probe 1796626712041",
+      "metadata": {
+       "type": "ProbeError",
+       "value": "probe 1796626712041"
+      },
+      "packages": null,
+      "platform": "node",
+      "project_id": 1,
+      "sdk": null,
+      "tags": [],
+      "title": "ProbeError: probe 1796626712041",
+      "type": "error",
+      "user": null
+     }
+    ],
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "link": "{'<http://127.0.0.1:7289/api/0/organizations/bench/issues/556/events/?limit=1>; rel=\"previous\"; results=\"false\", <http://127.0.0.1:7289/api/0/organizations/bench/issues/556/events/?limit=1>; rel=\"next\"; results=\"false\"'}",
+     "x-hits": "1",
+     "x-max-hits": "1000"
+    },
+    "status": 200
+   }
+  },
+  "issue_latest_event": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/issues/556/events/latest/"
+   },
+   "response": {
+    "body_json": {
+     "context": null,
+     "contexts": null,
+     "culprit": "",
+     "dateCreated": "2026-12-07T06:58:33.133Z",
+     "dateReceived": "2026-12-07T06:58:33.133Z",
+     "dist": null,
+     "entries": [
+      {
+       "data": {
+        "hasSystemFrames": false,
+        "values": [
+         {
+          "type": "ProbeError",
+          "value": "probe 1796626712041"
+         }
+        ]
+       },
+       "type": "exception"
+      }
+     ],
+     "errors": null,
+     "eventID": "0000000000000000000001a24f4c05e9",
+     "groupID": "556",
+     "id": "01a24f4c0a2d78dc8f1d129f4e4cc840",
+     "message": "ProbeError: probe 1796626712041",
+     "metadata": {
+      "type": "ProbeError",
+      "value": "probe 1796626712041"
+     },
+     "nextEventID": null,
+     "packages": null,
+     "platform": "node",
+     "previousEventID": null,
+     "projectID": 1,
+     "sdk": null,
+     "tags": [],
+     "title": "ProbeError: probe 1796626712041",
+     "type": "error",
+     "user": null,
+     "userReport": null
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "organizations": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/organizations/"
+   },
+   "response": {
+    "body_json": [
+     {
+      "avatar": {
+       "avatarType": "",
+       "avatarUuid": null
+      },
+      "dateCreated": "2026-12-06T23:49:22.426Z",
+      "eventThrottleRate": 0,
+      "id": "1",
+      "isAcceptingEvents": true,
+      "isEarlyAdopter": false,
+      "name": "bench",
+      "require2fa": false,
+      "slug": "bench",
+      "status": {
+       "id": "active",
+       "name": "active"
+      }
+     }
+    ],
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "link": "{'<http://127.0.0.1:7289/api/0/organizations/>; rel=\"previous\"; results=\"false\", <http://127.0.0.1:7289/api/0/organizations/>; rel=\"next\"; results=\"false\"'}",
+     "x-hits": "1",
+     "x-max-hits": "1000"
+    },
+    "status": 200
+   }
+  },
+  "other_org_project": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/projects/no-existe/bench/issues/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Not Found"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 404
+   }
+  },
+  "project_issues": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/projects/bench/bench/issues/?limit=2"
+   },
+   "response": {
+    "body_json": [
+     {
+      "assignedTo": null,
+      "count": "1",
+      "culprit": "",
+      "firstRelease": null,
+      "firstSeen": "2026-12-07T06:58:33.133Z",
+      "id": "556",
+      "lastRelease": null,
+      "lastSeen": "2026-12-07T06:58:33.133Z",
+      "level": "error",
+      "logger": null,
+      "matchingEventId": null,
+      "metadata": {
+       "type": "ProbeError",
+       "value": "probe 1796626712041"
+      },
+      "numComments": 0,
+      "permalink": "http://localhost:7289/bench/issues/556",
+      "project": {
+       "id": "1",
+       "name": "bench",
+       "platform": null,
+       "slug": "bench"
+      },
+      "shareId": null,
+      "shortId": "BENCH-HC",
+      "stats": {
+       "24h": []
+      },
+      "status": "unresolved",
+      "statusDetails": {},
+      "subscriptionDetails": null,
+      "title": "ProbeError: probe 1796626712041",
+      "type": "error",
+      "userCount": 0
+     },
+     {
+      "assignedTo": null,
+      "count": "1",
+      "culprit": "",
+      "firstRelease": null,
+      "firstSeen": "2026-12-07T06:58:33.110Z",
+      "id": "555",
+      "lastRelease": null,
+      "lastSeen": "2026-12-07T06:58:33.110Z",
+      "level": "error",
+      "logger": null,
+      "matchingEventId": null,
+      "metadata": {
+       "type": "ProbeError",
+       "value": "probe 1796626712063"
+      },
+      "numComments": 0,
+      "permalink": "http://localhost:7289/bench/issues/555",
+      "project": {
+       "id": "1",
+       "name": "bench",
+       "platform": null,
+       "slug": "bench"
+      },
+      "shareId": null,
+      "shortId": "BENCH-HB",
+      "stats": {
+       "24h": []
+      },
+      "status": "unresolved",
+      "statusDetails": {},
+      "subscriptionDetails": null,
+      "title": "ProbeError: probe 1796626712063",
+      "type": "error",
+      "userCount": 0
+     }
+    ],
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "link": "{'<http://127.0.0.1:7289/api/0/projects/bench/bench/issues/?limit=2>; rel=\"previous\"; results=\"false\", <http://127.0.0.1:7289/api/0/projects/bench/bench/issues/?cursor=cD0yMDI2LTEyLTA3KzA2JTNBNTglM0EzMy4xMTA3NzklMkIwMCUzQTAw&limit=2>; rel=\"next\"; results=\"true\"; cursor=\"cD0yMDI2LTEyLTA3KzA2JTNBNTglM0EzMy4xMTA3NzklMkIwMCUzQTAw\"'}",
+     "x-hits": "488",
+     "x-max-hits": "1000"
+    },
+    "status": 200
+   }
+  },
+  "project_keys": {
+   "request": {
+    "method": "GET",
+    "path": "/api/0/projects/bench/bench/keys/"
+   },
+   "response": {
+    "body_json": [
+     {
+      "dateCreated": "2026-12-06T23:49:23.768Z",
+      "dsn": {
+       "public": "http://0123456789abcdef0123456789abcdef@localhost:7289/1",
+       "secret": "http://0123456789abcdef0123456789abcdef@localhost:7289/1",
+       "security": "http://localhost:7289/api/1/security/?glitchtip_key=0123456789abcdef0123456789abcdef"
+      },
+      "id": "01234567-89ab-cdef-0123-456789abcdef",
+      "label": "",
+      "name": "",
+      "projectID": 1,
+      "public": "01234567-89ab-cdef-0123-456789abcdef",
+      "rateLimit": null
+     }
+    ],
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8",
+     "link": "{'<http://127.0.0.1:7289/api/0/projects/bench/bench/keys/>; rel=\"previous\"; results=\"false\", <http://127.0.0.1:7289/api/0/projects/bench/bench/keys/>; rel=\"next\"; results=\"false\"'}",
+     "x-hits": "1",
+     "x-max-hits": "1000"
+    },
+    "status": 200
+   }
+  },
+  "security_csp": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/security/?glitchtip_key=0123456789abcdef0123456789abcdef"
+   },
+   "response": {
+    "body_json": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "payload",
+        "csp-report",
+        "disposition"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      },
+      {
+       "loc": [
+        "body",
+        "payload",
+        "csp-report",
+        "status-code"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 422
+   }
+  },
+  "security_no_auth": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/security/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Unable to find authentication information"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 401
+   }
+  },
+  "store_bearer_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "event_id": "0000000000000000000001a24f4c05ca",
+     "task_id": null
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "store_duplicate_event_id": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": [
+      {
+       "message": "Duplicate event id"
+      }
+     ]
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 422
+   }
+  },
+  "store_empty_body": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "payload"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 422
+   }
+  },
+  "store_get": {
+   "request": {
+    "method": "GET",
+    "path": "/api/1/store/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": null,
+    "body_text": "Method not allowed",
+    "headers": {
+     "allow": "POST",
+     "content-type": "text/html; charset=utf-8"
+    },
+    "status": 405
+   }
+  },
+  "store_gzip": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "event_id": "0000000000000000000001a24f4c05c8",
+     "task_id": null
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "store_invalid_json": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Cannot parse request body"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 400
+   }
+  },
+  "store_json_array": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": [
+      {
+       "loc": [
+        "body",
+        "payload",
+        "event_id"
+       ],
+       "msg": "Field required",
+       "type": "missing"
+      }
+     ]
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 422
+   }
+  },
+  "store_malformed_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": [
+      {
+       "message": "dsn key badly formed hexadecimal UUID string"
+      }
+     ]
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 422
+   }
+  },
+  "store_no_auth": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Unable to find authentication information"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 401
+   }
+  },
+  "store_no_trailing_slash": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store"
+   },
+   "response": {
+    "body_json": null,
+    "body_text": "Method not allowed",
+    "headers": {
+     "allow": "POST",
+     "content-type": "text/html; charset=utf-8"
+    },
+    "status": 405
+   }
+  },
+  "store_ok_dashed_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "event_id": "0000000000000000000001a24f4c05c3",
+     "task_id": null
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "store_ok_query_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/?sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7"
+   },
+   "response": {
+    "body_json": {
+     "event_id": "0000000000000000000001a24f4c05c2",
+     "task_id": null
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "store_ok_x_sentry_auth": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "event_id": "0000000000000000000001a24f4c05c1",
+     "task_id": null
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+   }
+  },
+  "store_unknown_key": {
+   "request": {
+    "method": "POST",
+    "path": "/api/1/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid DSN"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 401
+   }
+  },
+  "store_wrong_project": {
+   "request": {
+    "method": "POST",
+    "path": "/api/999/store/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "Invalid DSN"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 401
+   }
+  },
+  "write_with_bad_token": {
+   "request": {
+    "method": "PUT",
+    "path": "/api/0/issues/556/"
+   },
+   "response": {
+    "body_json": {
+     "detail": "CSRF check Failed"
+    },
+    "body_text": null,
+    "headers": {
+     "content-type": "application/json; charset=utf-8"
+    },
+    "status": 403
+   }
+  }
+ }
+}

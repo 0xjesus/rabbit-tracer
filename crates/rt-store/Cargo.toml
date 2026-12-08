@@ -1,0 +1,29 @@
+[package]
+name = "rt-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+deadpool-postgres = "0.14"
+serde_json = "1"
+sha2 = "0.10"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+getrandom = "0.3"
+tokio = { version = "1", features = ["rt", "time"] }
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-serde_json-1", "with-uuid-1"] }
+uuid = { version = "1", features = ["v4", "v7"] }
+hmac = "0.12"
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+bytes = "1"
+sha1 = "0.10"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }
+
+[lints]
+workspace = true

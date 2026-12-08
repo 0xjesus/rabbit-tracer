@@ -1,0 +1,16 @@
+{
+  "source": "python-2.77.0",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": null,
+  "headers": {
+    "accept-encoding": "identity",
+    "content-encoding": "gzip",
+    "content-length": "1319",
+    "content-type": "application/x-sentry-envelope",
+    "host": "127.0.0.1:7289",
+    "user-agent": "sentry.python/2.77.0",
+    "x-sentry-auth": "Sentry sentry_key=0123456789abcdef0123456789abcdef, sentry_version=7, sentry_client=sentry.python/2.77.0"
+  },
+  "body_b64": "H4sIAJ5AF2sC/+3UQW/bNhQH8Hs/hcBLE8BWZNqWbZ0KBMEuwzBgxQ5NA4GSaJuNRBIk5UUw/N33KDtulnWHnnb5Gz5IP5KPj4+kjkwepA6laljBFhtRZ2s+F7xpFvWab7bzdc6zJs/5fDNbrdmE+dhZBOrMM55PZ3yarT7zecHzgvN0tVxwPv9C/YITtWTF8fxwCV9tNryiQBR3UfNcrKRcN3k9q/P5SqwWNEzqg3JGdzQLDahNZ2muCXOylcLLK03t8GmeztKM2mxftaoun+VAzdmMzxfLfLXeiKpu5Pb9e1yB6GwrSydCjBdjnE4fKM/BxvexGtSrNjrEpV5YWEuTiKCMvvvmjaYerdS7sGdFPssXWYzQ0tg2hnDOuLiWl1raOCKW4SDaXnpWPB5ZJ+u90Mp3Y3nO8XdSS6dqGkVNTSupXMH18jRhnWn6lrrovm0nr93/jNEeLvOMoa+lSeyQVGqXWDG0RjRxwUHUz9f92DrRXRLZKloDvdFYX9OTU8andqAhovIlxaLVsbu/jHu+c6KqVJiOUdzdeaY73zzf2SHsqSbvxm97XZ9XzpxQXpa0qLIWNvROsu9rYmXZCaXLMpZTaakNK5Y5bamT5bgBL3QKHlly+VmndLjZfiV4PMbET0+JNok31rggGlMkx1ifG3mblmVsL8sTmTx9Zbc0w/lPhyD5V043tFe3BbXGaYIbCvZ0OQIvoYyZUa6vWYyDExoQz57x4X2m521PHl53/zVs/MXb44aSCpdeZi6vp+Tmnzlq6YNsbm7HVA7C+bh5cda3u3/z8Yeb/vGW0cmhwtKxvRykpxP9Jz952YOioxLovvzndZ9vFrMv7Forf73xP3/1vRX63JkSqxZrntfNfLmteMzEChcTv/aJt4GW43odc4yTXQ7y/e/jgYzXQjp/PoL0peDpLCeretU23yW5icdvkvxmDkmyTOISJ0m2KpbrYrG4TR5/ub9PqCNPsyf6SIwfNe3FeLJLpbd0Wo9RxW5c9+sdoPi0F9PXCxir/kIjY5eqNVX8mozfot1efXv/fYLBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwG+3+MTZgffCrc7sCKR+ZrqYVTxqd2oKZOKM2eThNWOSma2vVd5VlxZAfR9pKeHo+sFkHujBtYwZoqDpHei52k1z8efn24/5zMCFt5kC2R0ltDr0FRryA6S8Qznk9nfJqtPvN5wfOC83S1WC0Xyy+x52BjKEpb9G1gp5hLZ5q+lWMeVo0hlmmWxml617aqmkdK12kW1yZ1cMPUN88jrlaj1tIFtVWX2dPZLOUZo8hOtlL4OGFtOivC1A6f5ulsHCP1QTmjOwp4bR8ncAfpSi26N8P2xo9tcdYju7SdU6G6hr3R1ErDvKKnN3lZUT9T7c6FvQyzg1XFm2X8YODpaUKVpW1wIlBDHM7GDZ0w2pwXFXNpZNNTKWkdL7W0lIKJoVqz2ym9Y9+LSlmHhooYa7+Pmx6bY9VtK8LWuG5MaVzC6cPfLpAl4xLyAAA="
+}

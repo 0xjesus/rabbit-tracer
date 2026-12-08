@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "bench/rt-bench"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# Dependencias optimizadas también en debug: gzip, JSON y similares dominan el tiempo de las pruebas.
+[profile.dev.package."*"]
+opt-level = 2
+
+# PBKDF2 con 1,200,000 iteraciones: sin optimizar, una sola verificación tarda decenas de segundos en las pruebas.
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.pbkdf2]
+opt-level = 3

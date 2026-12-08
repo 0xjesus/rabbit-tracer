@@ -1,0 +1,13 @@
+{
+  "name": "rt-compat-browser",
+  "private": true,
+  "description": "@sentry/browser y @sentry/vue con DOM simulado (happy-dom), PLAN 6.3",
+  "dependencies": {
+    "@happy-dom/global-registrator": "^20.0.0",
+    "sentry-browser-11": "npm:@sentry/browser@11.23.0",
+    "sentry-browser-7": "npm:@sentry/browser@7.120.4",
+    "sentry-vue-11": "npm:@sentry/vue@11.23.0",
+    "sentry-vue-7": "npm:@sentry/vue@7.120.4",
+    "vue": "^3.5.0"
+  }
+}

@@ -1,0 +1,31 @@
+[package]
+name = "rt-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+rt-protocol = { path = "../crates/rt-protocol" }
+rt-grouping = { path = "../crates/rt-grouping" }
+rt-server = { path = "../crates/rt-server" }
+serde_json = "1"
+uuid = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+
+[[bin]]
+name = "ingest"
+path = "fuzz_targets/ingest.rs"
+test = false
+doc = false
+bench = false
+
+[profile.release]
+debug = 1
+
+# Espacio de trabajo propio: no entra en el del proyecto.
+[workspace]

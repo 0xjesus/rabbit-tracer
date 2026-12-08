@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Tokens de API{% endblock %}
+{% block nav %}<nav><a href="/">Inicio</a></nav>{% endblock %}
+{% block content %}
+<h1>Tokens de API</h1>
+{% if let Some(t) = created %}
+<p><strong>Copia el token ahora; no se vuelve a mostrar:</strong></p>
+<pre><code id="nuevo">{{ t }}</code></pre>
+{% endif %}
+{% if tokens.is_empty() %}<p class="muted">No tienes tokens.</p>{% else %}
+<table>
+  <thead><tr><th>Nombre</th><th>Empieza con</th><th>Scopes</th><th>Creado</th><th></th></tr></thead>
+  {% for t in tokens %}
+  <tr><td>{{ t.label }}</td><td><code>{{ t.prefix }}…</code></td><td>{{ t.scopes }}</td><td>{{ t.created }}</td>
+    <td><form method="post" action="/account/tokens/{{ t.id }}/delete" class="inline">
+      <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}"><button type="submit">Revocar</button></form></td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+<h2>Nuevo token</h2>
+<form method="post" action="/account/tokens/">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+  <label for="label">Nombre</label> <input id="label" name="label" required maxlength="255">
+  <fieldset><legend>Scopes</legend>
+    {% for s in scope_names %}<label><input type="checkbox" name="scopes" value="{{ s }}"> {{ s }}</label> {% endfor %}
+  </fieldset>
+  <button type="submit">Crear</button>
+</form>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Seguridad{% endblock %}
+{% block nav %}<nav><a href="/">Inicio</a> · <a href="/account/tokens/">Tokens</a></nav>{% endblock %}
+{% block content %}
+<h1>Seguridad de la cuenta</h1>
+{% if !codes.is_empty() %}
+<p><strong>Verificación en dos pasos activada.</strong> Guarda estos códigos de recuperación; cada uno sirve una vez y no
+se vuelven a mostrar:</p>
+<ul>{% for c in codes %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+{% endif %}
+{% if enabled %}
+<p>La verificación en dos pasos está activa.</p>
+<form method="post" action="/account/security/totp/delete">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+  <label for="code">Código actual para quitarla</label>
+  <input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" required>
+  <button type="submit">Quitar verificación en dos pasos</button>
+</form>
+{% else %}
+<h2>Activar verificación en dos pasos</h2>
+<p>Escanea el código con tu app de autenticación y escribe el código que te muestre.</p>
+<div>{{ qr|safe }}</div>
+<p class="muted">Si no puedes escanear, escribe este secreto: <code>{{ secret }}</code></p>
+<p class="muted"><code>{{ uri }}</code></p>
+<form method="post" action="/account/security/totp">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+  <input type="hidden" name="secret" value="{{ secret }}">
+  <label for="code">Código</label>
+  <input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" required>
+  <button type="submit">Activar</button>
+</form>
+{% endif %}
+<h2>Sesión</h2>
+<form method="post" action="/logout">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+  <button type="submit">Cerrar sesión</button>
+</form>
+{% endblock %}

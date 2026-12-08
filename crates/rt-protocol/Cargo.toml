@@ -1,0 +1,16 @@
+[package]
+name = "rt-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+brotli = "8"
+flate2 = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+zstd = "0.13"
+
+[lints]
+workspace = true

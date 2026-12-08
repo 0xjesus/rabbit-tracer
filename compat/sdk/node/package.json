@@ -1,0 +1,10 @@
+{
+  "name": "rt-compat-node",
+  "private": true,
+  "description": "@sentry/node en las versiones que prueba rabbit-tracer (PLAN 6.3)",
+  "dependencies": {
+    "sentry-node-11": "npm:@sentry/node@11.23.0",
+    "sentry-node-8": "npm:@sentry/node@8.55.2",
+    "sentry-node-7": "npm:@sentry/node@7.120.4"
+  }
+}

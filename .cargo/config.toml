@@ -1,0 +1,3 @@
+[build]
+# Pocos jobs por defecto, para máquinas compartidas.
+jobs = 4

@@ -1,0 +1,37 @@
+# Postgres de desarrollo de rabbit-tracer, afinado como el de producción (PLAN 3.7).
+# Puerto asignado con devhost (pg.rabbit-tracer): 127.0.0.1:7339. Usuario y clave solo locales.
+#   docker compose -f deploy/dev/compose.yml up -d
+#   RT_DATABASE_URL=postgres://rabbit:rabbit@127.0.0.1:7339/rabbit
+name: rt-dev
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: rabbit
+      POSTGRES_PASSWORD: rabbit
+      POSTGRES_DB: rabbit
+    command:
+      - postgres
+      - -c
+      - shared_buffers=32MB
+      - -c
+      - max_connections=20
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - default_toast_compression=lz4
+    ports: ["127.0.0.1:7339:5432"]
+    volumes: [pg:/var/lib/postgresql]
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rabbit"]
+      interval: 2s
+      retries: 30
+volumes:
+  pg: {}
+networks:
+  default:
+    ipam:
+      config: [{ subnet: 10.231.91.0/24 }]

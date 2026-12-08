@@ -1,0 +1,55 @@
+# Unidad systemd para correr el binario sin Docker (Postgres aparte).
+#   install -m 0755 rabbit-tracer /usr/local/bin/
+#   useradd --system --home /var/lib/rabbit-tracer rabbit-tracer
+#   install -m 0640 -o root -g rabbit-tracer rabbit-tracer.env /etc/rabbit-tracer.env
+#   systemctl enable --now rabbit-tracer
+[Unit]
+Description=rabbit-tracer (rastreo de errores compatible con Sentry)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rabbit-tracer
+Group=rabbit-tracer
+EnvironmentFile=/etc/rabbit-tracer.env
+Environment=RT_DATA_DIR=/var/lib/rabbit-tracer
+ExecStartPre=/usr/local/bin/rabbit-tracer migrate
+ExecStart=/usr/local/bin/rabbit-tracer serve
+# SIGTERM: deja de aceptar, guarda lo encolado y sale.
+KillSignal=SIGTERM
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=5
+StateDirectory=rabbit-tracer
+# El spool y los respaldos traen eventos: solo el usuario del servicio los lee.
+StateDirectoryMode=0700
+UMask=0077
+MemoryMax=256M
+TasksMax=64
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+ProtectProc=invisible
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectHostname=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

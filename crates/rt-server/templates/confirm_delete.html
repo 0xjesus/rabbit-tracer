@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Confirmar borrado{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<h1>Borrar {{ issues.len() }} issue{% if issues.len() != 1 %}s{% endif %}</h1>
+<p>Se borran con todos sus eventos. No se puede deshacer.</p>
+<ul>
+  {% for i in issues %}<li>{{ i.short_id }} · {{ i.title }} ({{ i.count }} eventos)</li>{% endfor %}
+</ul>
+<form method="post" action="{{ action }}">
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+  <input type="hidden" name="action" value="delete">
+  {% for i in issues %}<input type="hidden" name="ids" value="{{ i.id }}">{% endfor %}
+  <input type="hidden" name="confirm" value="yes">
+  <button type="submit">Sí, borrar</button>
+  <a href="/o/{{ org.slug }}/issues/">Cancelar</a>
+</form>
+{% endblock %}

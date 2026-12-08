@@ -1,0 +1,18 @@
+{
+  "source": "vue-7.120.4",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": "sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7&sentry_client=sentry.javascript.vue%2F7.120.4",
+  "headers": {
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "close",
+    "content-length": "435",
+    "content-type": "text/plain;charset=UTF-8",
+    "host": "127.0.0.1:7289",
+    "origin": "http://compat.localhost",
+    "referer": "http://compat.localhost/",
+    "user-agent": "Mozilla/5.0 (X11; Linux x64) AppleWebKit/537.36 (KHTML, like Gecko) HappyDOM/20.14.6"
+  },
+  "body_b64": "eyJzZW50X2F0IjoiMjAyNi0xMi0wN1QyMzoyNjoxNS4wNjJaIiwic2RrIjp7Im5hbWUiOiJzZW50cnkuamF2YXNjcmlwdC52dWUiLCJ2ZXJzaW9uIjoiNy4xMjAuNCJ9fQp7InR5cGUiOiJzZXNzaW9uIn0KeyJzaWQiOiJiMTk3YjYyZWUwZGI0YzgxYTljOTg0YTExMWZiODk1MyIsImluaXQiOmZhbHNlLCJzdGFydGVkIjoiMjAyNi0xMi0wN1QyMzoyNjoxNS4wNTJaIiwidGltZXN0YW1wIjoiMjAyNi0xMi0wN1QyMzoyNjoxNS4wNjJaIiwic3RhdHVzIjoib2siLCJlcnJvcnMiOjEsImF0dHJzIjp7InJlbGVhc2UiOiJjb21wYXQtd2ViQDIuMC4wIiwiZW52aXJvbm1lbnQiOiJjb21wYXQiLCJ1c2VyX2FnZW50IjoiTW96aWxsYS81LjAgKFgxMTsgTGludXggeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBIYXBweURPTS8yMC4xNC42In19"
+}

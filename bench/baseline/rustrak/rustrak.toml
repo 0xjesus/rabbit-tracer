@@ -1,0 +1,11 @@
+# Proyecto 1 con la misma llave que el GlitchTip local, para mandar la misma carga a los dos. Valores falsos.
+[bootstrap.superuser]
+email = "bench@example.com"
+password = "bench-pass-local"
+
+[[bootstrap.projects]]
+id = 1
+name = "bench"
+slug = "bench"
+sentry_key = "0123456789abcdef0123456789abcdef"
+platform = "node"

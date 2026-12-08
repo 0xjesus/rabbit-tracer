@@ -1,0 +1,25 @@
+# Rustrak (AGPL-3.0) solo como vara de medir: se corre la imagen publicada, no se toma código.
+# Mismas condiciones que el GlitchTip de referencia: 2 núcleos (cpuset). Puerto de devhost: 7235.
+# Variante: RUSTRAK_TAG=v0.38.1 (SQLite, por defecto).
+name: rt-rustrak
+services:
+  server:
+    image: rustrak/rustrak-server:${RUSTRAK_TAG:-v0.38.1}
+    cpuset: ${RT_CPUSET:-26,27}
+    ports: ["127.0.0.1:7235:8080"]
+    environment:
+      SESSION_SECRET_KEY: "solo-pruebas-locales-no-es-secreto-solo-pruebas-locales-no-es-secreto"
+      PUBLIC_URL: http://127.0.0.1:7235
+      RUSTRAK_CONFIG: /etc/rustrak/rustrak.toml
+      RUSTRAK_TELEMETRY: "off"
+      RUSTRAK_METRICS: "off"
+    volumes:
+      - data:/data
+      - ./rustrak.toml:/etc/rustrak/rustrak.toml:ro
+    restart: "no"
+volumes:
+  data: {}
+networks:
+  default:
+    ipam:
+      config: [{ subnet: 10.231.90.0/24 }]

@@ -1,0 +1,24 @@
+[package]
+name = "rt-bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+base64 = "0.23.1"
+clap = { version = "4.6.10", features = ["derive"] }
+flate2 = "1.1.11"
+reqwest = { version = "0.13.5", default-features = false }
+# Al compilar junto con rt-server, reqwest trae rustls sin proveedor: se instala ring al arrancar.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.156"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "signal", "fs", "net", "sync"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[lints]
+workspace = true

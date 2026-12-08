@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ d.issue.short_id }}{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<p class="muted"><a href="/o/{{ org.slug }}/issues/">Issues</a> / {{ d.issue.short_id }}</p>
+<h1>{{ d.issue.title }}</h1>
+<p class="muted">{{ d.issue.culprit }} · {{ d.issue.level }} · {{ d.issue.status }} · {{ d.issue.count }} eventos ·
+  primera vez {{ d.first_seen }} · última vez {{ d.issue.last_seen }} ·
+  <a href="/o/{{ org.slug }}/projects/{{ d.issue.project }}/">{{ d.issue.project }}</a></p>
+<div>
+  {% for (value, text) in [("resolved", "Resolver"), ("ignored", "Ignorar"), ("unresolved", "Reabrir")] %}
+  {% if *value != d.issue.status %}
+  <form method="post" action="/o/{{ org.slug }}/issues/{{ d.issue.id }}/status" class="inline">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+    <input type="hidden" name="status" value="{{ value }}">
+    <button type="submit">{{ text }}</button>
+  </form>
+  {% endif %}
+  {% endfor %}
+  <form method="post" action="/o/{{ org.slug }}/issues/{{ d.issue.id }}/delete" class="inline">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+    <button type="submit">Borrar</button>
+  </form>
+</div>
+
+{% if !d.message.is_empty() %}<h2>Mensaje</h2><pre>{{ d.message }}</pre>{% endif %}
+
+{% for e in d.exceptions %}
+<h2>{{ e.kind }}: {{ e.value }}</h2>
+{% for f in e.frames %}
+<details{% if f.in_app %} open{% endif %}>
+  <summary><code>{{ f.file }}</code>{% if !f.line.is_empty() %}:{{ f.line }}{% endif %} en <code>{{ f.function }}</code>{% if !f.in_app %} <span class="muted">(librería)</span>{% endif %}</summary>
+  {% if !f.context.is_empty() %}
+  <pre>{% for (n, line, current) in f.context %}<span{% if *current %} class="err"{% endif %}>{{ n }}  {{ line }}</span>
+{% endfor %}</pre>
+  {% endif %}
+</details>
+{% endfor %}
+{% endfor %}
+
+<h2>Breadcrumbs</h2>
+{% if d.crumbs.is_empty() %}<p class="muted">Sin breadcrumbs.</p>{% else %}
+<table>
+  {% for c in d.crumbs %}<tr><td>{{ c.time }}</td><td>{{ c.category }}</td><td>{{ c.level }}</td><td>{{ c.message }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Tags</h2>
+{% if d.tags.is_empty() %}<p class="muted">Sin tags.</p>{% else %}
+<table>
+  {% for t in d.tags %}<tr><th>{{ t.key }}</th><td>{% for (v, n) in t.values %}{{ v }} ({{ n }}){% if !loop.last %} · {% endif %}{% endfor %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Agrupación</h2>
+<p>{{ d.grouping }}</p>
+<p class="muted">Hashes: {% for h in d.hashes %}<code>{{ h }}</code>{% if !loop.last %}, {% endif %}{% endfor %}</p>
+
+<h2>Eventos recientes</h2>
+<table>
+  {% for e in d.events %}<tr><td><code>{{ e.event_id }}</code></td><td>{{ e.time }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

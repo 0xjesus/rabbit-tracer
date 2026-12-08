@@ -1,0 +1,13 @@
+{
+  "source": "node-11.23.0",
+  "method": "POST",
+  "path": "/tunnel",
+  "query": null,
+  "headers": {
+    "connection": "keep-alive",
+    "host": "127.0.0.1:7289",
+    "transfer-encoding": "chunked",
+    "user-agent": "sentry.javascript.node/11.23.0"
+  },
+  "body_b64": "eyJzZW50X2F0IjoiMjAyNi0xMi0wN1QyMzoyNDo1NC4yMzJaIiwic2RrIjp7Im5hbWUiOiJzZW50cnkuamF2YXNjcmlwdC5ub2RlIiwidmVyc2lvbiI6IjExLjIzLjAifSwiZHNuIjoiaHR0cDovLzAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmQDEyNy4wLjAuMTo3Mjg5LzEifQp7InR5cGUiOiJzZXNzaW9uIn0KeyJzaWQiOiI2NjRlNmM1YTE4ZWM0OGE5YjU2MjhjNWI0Yzc5YTQwYiIsImluaXQiOnRydWUsInN0YXJ0ZWQiOiIyMDI2LTEyLTA3VDIzOjI0OjU0LjE1OVoiLCJ0aW1lc3RhbXAiOiIyMDI2LTEyLTA3VDIzOjI0OjU0LjIzMloiLCJzdGF0dXMiOiJvayIsImVycm9ycyI6MSwiZHVyYXRpb24iOjAuMDcyODU5NTI1NjgwNTQxOTksImF0dHJzIjp7InJlbGVhc2UiOiJjb21wYXRAMS4yLjMiLCJlbnZpcm9ubWVudCI6ImNvbXBhdCIsInVzZXJfYWdlbnQiOiJOb2RlLmpzLzIyIn19"
+}

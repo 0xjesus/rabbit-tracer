@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ name }}{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<h1>{{ name }}</h1>
+<p class="muted">{{ slug }}{% if !platform.is_empty() %} · {{ platform }}{% endif %}</p>
+<h2>Llaves y DSN</h2>
+<table>
+  <thead><tr><th>Nombre</th><th>DSN</th><th>Llave pública</th><th>Activa</th></tr></thead>
+  {% for k in keys %}
+  <tr><td>{{ k.name }}</td><td><code>{{ k.dsn }}</code></td><td><code>{{ k.public }}</code></td><td>{% if k.active %}sí{% else %}no{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

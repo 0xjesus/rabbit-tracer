@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Ingesta de {{ org.name }}{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<h1>Ingesta</h1>
+<p class="muted">Lo que llegó y lo que se descartó, con su motivo.</p>
+{% for (label, rows) in windows %}
+<h2>Últimas {{ label }}</h2>
+{% if rows.is_empty() %}<p class="muted">Nada en este periodo.</p>{% else %}
+<table>
+  <thead><tr><th>Proyecto</th><th>Tipo</th><th>Resultado</th><th>Motivo</th><th>Cantidad</th></tr></thead>
+  {% for r in rows %}
+  <tr><td>{{ r.project }}</td><td>{{ r.category }}</td><td>{{ r.outcome }}</td><td>{{ r.reason }}</td><td>{{ r.count }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endfor %}
+{% endblock %}

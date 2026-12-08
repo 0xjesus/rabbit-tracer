@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Issues de {{ org.name }}{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<h1>Issues</h1>
+<form method="get" role="search">
+  <label for="q">Buscar</label>
+  <input id="q" name="q" value="{{ query }}" placeholder="is:unresolved level:error texto">
+  <label for="project">Proyecto</label>
+  <select id="project" name="project">
+    <option value="">Todos</option>
+    {% for (slug, name) in projects %}<option value="{{ slug }}"{% if slug == project %} selected{% endif %}>{{ name }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filtrar</button>
+</form>
+{% if issues.is_empty() %}
+<p class="muted">No hay issues con este filtro.</p>
+{% else %}
+<form method="post" action="/o/{{ org.slug }}/issues/bulk" id="bulk">
+<input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+<div>
+  Con las marcadas:
+  <button name="action" value="resolved">Resolver</button>
+  <button name="action" value="ignored">Ignorar</button>
+  <button name="action" value="unresolved">Reabrir</button>
+  <button name="action" value="merge">Fusionar</button>
+  <button name="action" value="delete">Borrar</button>
+</div>
+<table>
+  <thead><tr><th></th><th>Issue</th><th>Eventos</th><th>Última vez</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for i in issues %}
+  <tr>
+    <td><input type="checkbox" name="ids" value="{{ i.id }}" aria-label="Marcar {{ i.short_id }}"></td>
+    <td><a href="/o/{{ org.slug }}/issues/{{ i.id }}/">{{ i.title }}</a><br>
+      <span class="muted">{{ i.short_id }} · {{ i.level }} · {{ i.culprit }}</span></td>
+    <td>{{ i.count }}</td>
+    <td>{{ i.last_seen }}</td>
+    <td>{{ i.status }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+{% endif %}
+<nav aria-label="Páginas">
+  {% if let Some(p) = prev %}<a href="{{ p }}" rel="prev">Anterior</a>{% endif %}
+  <span class="muted">Página {{ page }}</span>
+  {% if let Some(n) = next %}<a href="{{ n }}" rel="next">Siguiente</a>{% endif %}
+</nav>
+{% endblock %}

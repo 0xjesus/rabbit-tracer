@@ -1,0 +1,18 @@
+target/
+.env
+.env.*
+!.env.example
+*.dump
+*.sql.gz
+node_modules/
+.venv/
+__pycache__/
+/compat/**/node_modules/
+/data/
+.DS_Store
+
+# clones de referencia de GlitchTip (se regeneran con scripts/traer-referencia.sh)
+/.referencia/
+
+# entornos de uv de compat/
+.venv-*/

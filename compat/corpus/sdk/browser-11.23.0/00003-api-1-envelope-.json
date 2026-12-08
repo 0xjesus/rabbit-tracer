@@ -1,0 +1,18 @@
+{
+  "source": "browser-11.23.0",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": "sentry_version=7&sentry_key=0123456789abcdef0123456789abcdef&sentry_client=sentry.javascript.browser%2F11.23.0",
+  "headers": {
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "close",
+    "content-length": "462",
+    "content-type": "text/plain;charset=UTF-8",
+    "host": "127.0.0.1:7289",
+    "origin": "http://compat.localhost",
+    "referer": "http://compat.localhost/",
+    "user-agent": "Mozilla/5.0 (X11; Linux x64) AppleWebKit/537.36 (KHTML, like Gecko) HappyDOM/20.14.6"
+  },
+  "body_b64": "eyJzZW50X2F0IjoiMjAyNi0xMi0wN1QyMzoyNTo0Ni44MDRaIiwic2RrIjp7Im5hbWUiOiJzZW50cnkuamF2YXNjcmlwdC5icm93c2VyIiwidmVyc2lvbiI6IjExLjIzLjAifX0KeyJ0eXBlIjoic2Vzc2lvbiJ9Cnsic2lkIjoiNGRjNWE3NDE5NzMzNGNjMWIyOTg3NDNlYTQ4YTQ3NTQiLCJpbml0Ijp0cnVlLCJzdGFydGVkIjoiMjAyNi0xMi0wN1QyMzoyNTo0Ni43NzNaIiwidGltZXN0YW1wIjoiMjAyNi0xMi0wN1QyMzoyNTo0Ni44MDRaIiwic3RhdHVzIjoib2siLCJlcnJvcnMiOjEsImF0dHJzIjp7InJlbGVhc2UiOiJjb21wYXQtd2ViQDIuMC4wIiwiZW52aXJvbm1lbnQiOiJjb21wYXQiLCJpcF9hZGRyZXNzIjoie3thdXRvfX0iLCJ1c2VyX2FnZW50IjoiTW96aWxsYS81LjAgKFgxMTsgTGludXggeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBIYXBweURPTS8yMC4xNC42In19"
+}

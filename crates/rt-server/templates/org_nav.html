@@ -1,0 +1,11 @@
+<nav aria-label="Organización">
+  <form method="get" action="/" class="inline">
+    {% for o in orgs %}{% if o.slug == org.slug %}<span>{{ o.name }}</span>{% else %} · <a href="/o/{{ o.slug }}/issues/">{{ o.name }}</a>{% endif %}{% endfor %}
+  </form>
+  · <a href="/o/{{ org.slug }}/issues/">Issues</a>
+  · <a href="/o/{{ org.slug }}/projects/">Proyectos</a>
+  · <a href="/o/{{ org.slug }}/members/">Miembros</a>
+  · <a href="/o/{{ org.slug }}/stats/">Ingesta</a>
+  · <a href="/account/tokens/">Tokens</a>
+  · <a href="/account/security/">Seguridad</a>
+</nav>

@@ -1,0 +1,18 @@
+{
+  "source": "browser-11.23.0",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": "sentry_version=7&sentry_key=0123456789abcdef0123456789abcdef&sentry_client=sentry.javascript.browser%2F11.23.0",
+  "headers": {
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "close",
+    "content-length": "634",
+    "content-type": "text/plain;charset=UTF-8",
+    "host": "127.0.0.1:7289",
+    "origin": "http://compat.localhost",
+    "referer": "http://compat.localhost/",
+    "user-agent": "Mozilla/5.0 (X11; Linux x64) AppleWebKit/537.36 (KHTML, like Gecko) HappyDOM/20.14.6"
+  },
+  "body_b64": "eyJzZGsiOnsibmFtZSI6InNlbnRyeS5qYXZhc2NyaXB0LmJyb3dzZXIiLCJ2ZXJzaW9uIjoiMTEuMjMuMCJ9fQp7InR5cGUiOiJsb2ciLCJpdGVtX2NvdW50IjoxLCJjb250ZW50X3R5cGUiOiJhcHBsaWNhdGlvbi92bmQuc2VudHJ5Lml0ZW1zLmxvZytqc29uIn0KeyJ2ZXJzaW9uIjoyLCJpdGVtcyI6W3sidGltZXN0YW1wIjoxNzk2Njg1OTQ2Ljg1NDE0NDMsImxldmVsIjoiaW5mbyIsImJvZHkiOiJjb21wYXQgYnJvd3NlciBsb2ciLCJ0cmFjZV9pZCI6ImE2MGMwMjZjNzliMDQxZTI4NmEyMGY2NjY0NDFkNjMzIiwic2V2ZXJpdHlfbnVtYmVyIjo5LCJhdHRyaWJ1dGVzIjp7InNlbnRyeS5yZWxlYXNlIjp7InZhbHVlIjoiY29tcGF0LXdlYkAyLjAuMCIsInR5cGUiOiJzdHJpbmcifSwic2VudHJ5LmVudmlyb25tZW50Ijp7InZhbHVlIjoiY29tcGF0IiwidHlwZSI6InN0cmluZyJ9LCJzZW50cnkuc2RrLm5hbWUiOnsidmFsdWUiOiJzZW50cnkuamF2YXNjcmlwdC5icm93c2VyIiwidHlwZSI6InN0cmluZyJ9LCJzZW50cnkuc2RrLnZlcnNpb24iOnsidmFsdWUiOiIxMS4yMy4wIiwidHlwZSI6InN0cmluZyJ9LCJzZW50cnkudGltZXN0YW1wLnNlcXVlbmNlIjp7InZhbHVlIjowLCJ0eXBlIjoiaW50ZWdlciJ9fX1dfQ=="
+}

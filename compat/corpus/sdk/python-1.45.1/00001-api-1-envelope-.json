@@ -1,0 +1,16 @@
+{
+  "source": "python-1.45.1",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": null,
+  "headers": {
+    "accept-encoding": "identity",
+    "content-encoding": "gzip",
+    "content-length": "635",
+    "content-type": "application/x-sentry-envelope",
+    "host": "127.0.0.1:7289",
+    "user-agent": "sentry.python/1.45.1",
+    "x-sentry-auth": "Sentry sentry_key=0123456789abcdef0123456789abcdef, sentry_version=7, sentry_client=sentry.python/1.45.1"
+  },
+  "body_b64": "H4sIAKVAF2sC/5VTTW+cMBC951cgTq20S7HBLHCqlENvVQ89pYpWxjasGzCWDSgo4r93xvuRqm0q5YR5fjPz5o3nJVaLMtNRy7iOC0oFTVvJq5zlRKa8kVWTk4xJyaqMNfEu9kjmE5BpSos9ofv08J1mNS1qWiWHlJZ59QC8yXGh4vrlfDinb0nBmMjTQqgqLw6qzA6laouMNGWWKykgTJlFu9EMUAUCxDhYqLWLneoV9+oG7e36OUtIksKdnZtei+OTWuE6JTTLWXEoK94Iqdo//7EDPtheHR2fIB+k2LY7ULlazB68AI4YzYSNXmBuLZTgkx7Np59+NMDolemmU1yXVYHxg/Ked68CI7tGFyySqpm7ELKoHhjX//cZP2nIN4H2t61nKXm4in+e/M3994/BW27O5LJpGOGlYnlRVXmKBlruUPiNY+a+32BGs0GNWMxw/Mb339bpFNxalPNgHmAwNZqQArBm1r18RaIPA9dmF30dlyhiEba4i9JDzco6zz9GP77c30dApEn6GG9beGDGc4EzOWrTjlAXUd6Fvr1QhjsN6HU0+7PtwGmc4lK4eWgCdeH9rOD04xHuwDfHQ4LVJ9x1C+C3ZD6xKwhHnTGSh1HOvQpJrA5zYUmaEKDMru91kyGUlOGV4t64de/lE4AkyVngCeUm3erLSBNCEpqixP+99zdWxCsHLh8v1l/CTqMPd1j1NpazFOjlr+HcdFkunsAzdOUWZler69/a+Efg9riLNTy+zoVdwfA4mLiLYdueNWqRSs6wVGi1UBYkjJiqH7tOG9yKq6mgepJgIj79E04Mr9F12/OpHd0QJIUWtrtfLGgWz8YEAAA="
+}

@@ -1,0 +1,58 @@
+# GlitchTip de referencia local, con la forma de una instalación pequeña: web + worker + Postgres 15 + Redis 7.
+# Solo para pruebas diferenciales y benchmark. Nunca apunta a producción.
+# Todo el stack comparte 2 núcleos (cpuset) para imitar un servidor de 2 vCPU.
+# Puertos asignados con devhost: web 7289 (glitchtip.rabbit-tracer.localhost), Postgres 7338.
+name: rt-glitchtip
+x-env: &env
+  DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
+  VALKEY_URL: redis://redis:6379/0
+  SECRET_KEY: solo-pruebas-locales-no-es-secreto
+  PORT: "8000"
+  # El OAuth del MCP exige https salvo en localhost; por eso no se usa el nombre de devhost aquí.
+  GLITCHTIP_DOMAIN: http://localhost:7289
+  EMAIL_URL: consolemail://
+  ENABLE_USER_REGISTRATION: "false"
+  GLITCHTIP_ENABLE_MCP: "true"
+  GLITCHTIP_MAX_EVENT_LIFE_DAYS: "90"
+x-common: &common
+  image: glitchtip/glitchtip:${GT_VERSION:-6.2.6}
+  environment: *env
+  cpuset: ${RT_CPUSET:-26,27}
+  restart: "no"
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+    cpuset: ${RT_CPUSET:-26,27}
+    ports: ["127.0.0.1:7338:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    cpuset: ${RT_CPUSET:-26,27}
+  migrate:
+    <<: *common
+    command: ./bin/run-migrate.sh
+    depends_on:
+      postgres: { condition: service_healthy }
+  web:
+    <<: *common
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    ports: ["127.0.0.1:7289:8000"]
+  worker:
+    <<: *common
+    command: ./bin/run-celery-with-beat.sh
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+volumes:
+  pg: {}
+networks:
+  default:
+    # Subred fija propia (por si los pools de Docker están agotados).
+    ipam:
+      config: [{ subnet: 10.231.89.0/24 }]

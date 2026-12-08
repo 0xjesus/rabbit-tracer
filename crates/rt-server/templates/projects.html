@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Proyectos de {{ org.name }}{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<h1>Proyectos</h1>
+{% if projects.is_empty() %}<p class="muted">No hay proyectos.</p>{% else %}
+<table>
+  <thead><tr><th>Proyecto</th><th>Plataforma</th></tr></thead>
+  {% for (slug, name, platform) in projects %}
+  <tr><td><a href="/o/{{ org.slug }}/projects/{{ slug }}/">{{ name }}</a> <span class="muted">{{ slug }}</span></td><td>{{ platform }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

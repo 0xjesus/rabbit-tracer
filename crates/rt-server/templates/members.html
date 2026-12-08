@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Miembros de {{ org.name }}{% endblock %}
+{% block nav %}{% include "org_nav.html" %}{% endblock %}
+{% block content %}
+<h1>Miembros</h1>
+<table>
+  <thead><tr><th>Correo</th><th>Nombre</th><th>Rol</th></tr></thead>
+  {% for m in members %}
+  <tr><td>{{ m.email }}</td><td>{{ m.name }}</td><td>{{ m.role }}{% if m.pending %} <span class="muted">(invitación pendiente)</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+<h2>Equipos</h2>
+{% if teams.is_empty() %}<p class="muted">No hay equipos.</p>{% else %}
+<table>
+  {% for t in teams %}<tr><th>{{ t.slug }}</th><td>{% for m in t.members %}{{ m }}{% if !loop.last %} · {% endif %}{% endfor %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

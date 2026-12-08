@@ -1,0 +1,75 @@
+# rabbit-tracer con Docker: dos contenedores en la red de la máquina, escuchando solo en 127.0.0.1 (rabbit-tracer en
+# RT_PORT, su Postgres en RT_PG_PORT). La red de la máquina deja que el espejo (RT_MIRROR_UPSTREAM) llegue a un GlitchTip
+# que escuche solo en 127.0.0.1, y que el proxy (nginx) alcance al servidor como a cualquier otro servicio local.
+# Variables en deploy/docker/.env (ver .env.example).
+#   docker compose -p rabbit -f deploy/docker/compose.yml --env-file deploy/docker/.env up -d --wait
+name: rabbit
+services:
+  rabbit-pg:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rabbit
+      POSTGRES_PASSWORD: ${RT_PG_PASSWORD:?falta RT_PG_PASSWORD}
+      POSTGRES_DB: rabbit
+    # Afinado para poca memoria (PLAN 3.7).
+    command:
+      - postgres
+      - -c
+      - listen_addresses=127.0.0.1
+      - -c
+      - port=${RT_PG_PORT:-8771}
+      - -c
+      - shared_buffers=32MB
+      - -c
+      - max_connections=20
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - effective_cache_size=128MB
+      - -c
+      - default_toast_compression=lz4
+      - -c
+      - wal_buffers=1MB
+      - -c
+      - max_wal_size=256MB
+    volumes: [pg:/var/lib/postgresql]
+    mem_limit: 192m
+    pids_limit: 200
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "${RT_PG_PORT:-8771}", "-U", "rabbit"]
+      interval: 5s
+      retries: 30
+    network_mode: host
+  rabbit-tracer:
+    image: ${RT_IMAGE:-rabbit-tracer:latest}
+    restart: unless-stopped
+    depends_on:
+      rabbit-pg: { condition: service_healthy }
+    environment:
+      RT_DATABASE_URL: postgres://rabbit:${RT_PG_PASSWORD}@127.0.0.1:${RT_PG_PORT:-8771}/rabbit
+      RT_LISTEN: 127.0.0.1:${RT_PORT:-8770}
+      RT_PUBLIC_URL: ${RT_PUBLIC_URL:?falta RT_PUBLIC_URL}
+      RT_THREADS: "2"
+      RT_DB_POOL: "8"
+      RT_MIRROR_UPSTREAM: ${RT_MIRROR_UPSTREAM:-}
+      RT_SMTP_URL: ${RT_SMTP_URL:-}
+      RT_EMAIL_FROM: ${RT_EMAIL_FROM:-rabbit-tracer <alertas@localhost>}
+      RT_METRICS_TOKEN: ${RT_METRICS_TOKEN:-}
+      RT_RETENTION_DAYS: ${RT_RETENTION_DAYS:-90}
+      RT_ALERTS_ALLOW_PRIVATE: ${RT_ALERTS_ALLOW_PRIVATE:-false}
+    volumes: [data:/data]
+    mem_limit: 256m
+    # Endurecido: raíz de solo lectura (solo escribe en /data), sin capacidades ni escalada de privilegios.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    cpus: 2
+    network_mode: host
+volumes:
+  pg: {}
+  data: {}

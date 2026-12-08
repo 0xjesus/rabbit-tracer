@@ -1,0 +1,12 @@
+{
+  "source": "node-8.55.2",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": "sentry_version=7&sentry_key=0123456789abcdef0123456789abcdef&sentry_client=sentry.javascript.node%2F8.55.2",
+  "headers": {
+    "connection": "keep-alive",
+    "host": "127.0.0.1:7289",
+    "transfer-encoding": "chunked"
+  },
+  "body_b64": "eyJzZW50X2F0IjoiMjAyNi0xMi0wN1QyMzoyNTowMS45MjRaIiwic2RrIjp7Im5hbWUiOiJzZW50cnkuamF2YXNjcmlwdC5ub2RlIiwidmVyc2lvbiI6IjguNTUuMiJ9LCJ0cmFjZSI6eyJlbnZpcm9ubWVudCI6ImNvbXBhdCIsInJlbGVhc2UiOiJjb21wYXRAMS4yLjMiLCJwdWJsaWNfa2V5IjoiMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYiLCJ0cmFjZV9pZCI6ImFhYzlhMTYzZjg0NTRkN2NiZDc4MzEzNGUyZGQ3Yjc0In19CnsidHlwZSI6ImNoZWNrX2luIn0KeyJjaGVja19pbl9pZCI6IjY5NzZmY2Y0Y2NhMzQyZmY4ZTgwZDcyM2ZkOGE5ZjdhIiwibW9uaXRvcl9zbHVnIjoiY29tcGF0LWpvYiIsInN0YXR1cyI6Im9rIiwicmVsZWFzZSI6ImNvbXBhdEAxLjIuMyIsImVudmlyb25tZW50IjoiY29tcGF0IiwiZHVyYXRpb24iOjEuNSwiY29udGV4dHMiOnsidHJhY2UiOnsidHJhY2VfaWQiOiJhYWM5YTE2M2Y4NDU0ZDdjYmQ3ODMxMzRlMmRkN2I3NCIsInNwYW5faWQiOiJiZWQxZDhmMDRiNzRiOGRjIn19fQ=="
+}

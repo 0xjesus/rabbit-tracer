@@ -1,0 +1,42 @@
+[package]
+name = "rt-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rabbit-tracer"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+sha2 = "0.10"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+fastrand = "2"
+rt-grouping = { path = "../rt-grouping" }
+rt-migrate = { path = "../rt-migrate" }
+rt-protocol = { path = "../rt-protocol" }
+rt-store = { path = "../rt-store" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "fs", "io-util"] }
+uuid = { version = "1", features = ["v4", "v7"] }
+askama = "0.14"
+flate2 = "1"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+# Cliente HTTP del espejo y de las alertas: rustls con ring (sin aws-lc ni OpenSSL) y los certificados del sistema.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2", "json"] }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "rustls-platform-verifier"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[dev-dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+http-body-util = "0.1"
+tokio-postgres = "0.7"
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[lints]
+workspace = true

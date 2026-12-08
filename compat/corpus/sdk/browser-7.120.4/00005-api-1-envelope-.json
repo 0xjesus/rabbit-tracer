@@ -1,0 +1,18 @@
+{
+  "source": "browser-7.120.4",
+  "method": "POST",
+  "path": "/api/1/envelope/",
+  "query": "sentry_key=0123456789abcdef0123456789abcdef&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+  "headers": {
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "close",
+    "content-length": "1080",
+    "content-type": "text/plain;charset=UTF-8",
+    "host": "127.0.0.1:7289",
+    "origin": "http://compat.localhost",
+    "referer": "http://compat.localhost/",
+    "user-agent": "Mozilla/5.0 (X11; Linux x64) AppleWebKit/537.36 (KHTML, like Gecko) HappyDOM/20.14.6"
+  },
+  "body_b64": "eyJldmVudF9pZCI6IjU2YzllMjdmMWJiZjQyMTBiMzJhOGFlZWEzYTZkOWQ3Iiwic2VudF9hdCI6IjIwMjYtMTItMDdUMjM6MjY6MDMuODM2WiIsInNkayI6eyJuYW1lIjoic2VudHJ5LmphdmFzY3JpcHQuYnJvd3NlciIsInZlcnNpb24iOiI3LjEyMC40In0sInRyYWNlIjp7ImVudmlyb25tZW50IjoiY29tcGF0IiwicmVsZWFzZSI6ImNvbXBhdC13ZWJAMi4wLjAiLCJwdWJsaWNfa2V5IjoiMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYiLCJ0cmFjZV9pZCI6ImU4Y2M0ZDgyOTYwZTRkNDdiYmU1MjUxZWY1ODVkNmY0In19CnsidHlwZSI6ImV2ZW50In0KeyJtZXNzYWdlIjoiY29tcGF0IGJyb3dzZXIgaW5mbyIsImxldmVsIjoiaW5mbyIsImV2ZW50X2lkIjoiNTZjOWUyN2YxYmJmNDIxMGIzMmE4YWVlYTNhNmQ5ZDciLCJwbGF0Zm9ybSI6ImphdmFzY3JpcHQiLCJyZXF1ZXN0Ijp7InVybCI6Imh0dHA6Ly9jb21wYXQubG9jYWxob3N0L2FwcC9wYWdlP3g9MSIsImhlYWRlcnMiOnsiVXNlci1BZ2VudCI6Ik1vemlsbGEvNS4wIChYMTE7IExpbnV4IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgSGFwcHlET00vMjAuMTQuNiJ9fSwidGltZXN0YW1wIjoxNzk2Njg1OTYzLjgzNSwiZW52aXJvbm1lbnQiOiJjb21wYXQiLCJyZWxlYXNlIjoiY29tcGF0LXdlYkAyLjAuMCIsInNkayI6eyJpbnRlZ3JhdGlvbnMiOlsiSW5ib3VuZEZpbHRlcnMiLCJGdW5jdGlvblRvU3RyaW5nIiwiVHJ5Q2F0Y2giLCJCcmVhZGNydW1icyIsIkdsb2JhbEhhbmRsZXJzIiwiTGlua2VkRXJyb3JzIiwiRGVkdXBlIiwiSHR0cENvbnRleHQiXSwibmFtZSI6InNlbnRyeS5qYXZhc2NyaXB0LmJyb3dzZXIiLCJ2ZXJzaW9uIjoiNy4xMjAuNCIsInBhY2thZ2VzIjpbeyJuYW1lIjoibnBtOkBzZW50cnkvYnJvd3NlciIsInZlcnNpb24iOiI3LjEyMC40In1dfSwidGFncyI6eyJzY2VuYXJpbyI6Im1lc3NhZ2UtaW5mbyJ9LCJjb250ZXh0cyI6eyJ0cmFjZSI6eyJ0cmFjZV9pZCI6ImU4Y2M0ZDgyOTYwZTRkNDdiYmU1MjUxZWY1ODVkNmY0Iiwic3Bhbl9pZCI6Ijk4YjY3NDIwMDAwMzQ1MjgifX19"
+}

@@ -1,0 +1,38 @@
+# cargo deny check: licencias, avisos de seguridad, fuentes y duplicados.
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# chrono sin mantenimiento (no es una vulnerabilidad). Entra también por tokio-postgres. Migrar a jiff
+# (`with-jiff-0_2` de postgres-types) en la revisión de seguridad de la fase 5.
+ignore = [{ id = "RUSTSEC-2026-0543", reason = "chrono sin mantenimiento; migración a jiff en fase 5" }]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+unused-allowed-license = "allow"
+# Solo licencias permisivas. Nada copyleft ni FSL (ver NOTICE.md y docs/referencia/D, sección 5).
+allow = [
+  "MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause",
+  "ISC", "Zlib", "Unicode-3.0", "Unicode-DFS-2016", "CC0-1.0", "BSL-1.0", "0BSD", "CDLA-Permissive-2.0",
+]
+
+[[licenses.clarify]]
+crate = "ring"
+expression = "MIT AND ISC AND OpenSSL"
+license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

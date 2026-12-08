@@ -1,0 +1,12 @@
+target
+.referencia
+.git
+bench/results
+bench/baseline
+compat
+docs
+data
+**/node_modules
+**/.env
+**/*.env
+!deploy/docker/.env.example
