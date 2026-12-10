@@ -118,6 +118,9 @@ impl Store {
         let t = Some(std::time::Duration::from_secs(5));
         let pool = Pool::builder(manager)
             .max_size(max_size)
+            // Sale primero la última conexión devuelta: las que abrió un pico se quedan sin uso y `close_idle` las
+            // cierra. En fila (el modo por defecto) se turnan todas y ninguna llega a estar ociosa.
+            .queue_mode(deadpool::managed::QueueMode::Lifo)
             .runtime(deadpool_postgres::Runtime::Tokio1)
             .wait_timeout(t)
             .create_timeout(t)
@@ -130,6 +133,13 @@ impl Store {
 
     pub fn pool(&self) -> &Pool {
         &self.pool
+    }
+
+    /// Cierra las conexiones del pool que nadie usa desde hace más de `idle` (cada una es un proceso de Postgres con
+    /// su memoria). Las que están en uso no se tocan; la siguiente petición que necesite otra la abre. Devuelve
+    /// cuántas cerró.
+    pub fn close_idle(&self, idle: std::time::Duration) -> usize {
+        self.pool.retain(|_, metrics| metrics.last_used() < idle).removed.len()
     }
 
     /// Aplica las migraciones pendientes, cada una en su transacción, con un candado consultivo por si arrancan dos.

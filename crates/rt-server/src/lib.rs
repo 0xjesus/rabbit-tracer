@@ -71,6 +71,8 @@ pub struct Config {
     /// Una petición que no cabe espera `ingest_wait` y luego recibe 429 con Retry-After.
     pub ingest_memory: usize,
     pub ingest_wait: Duration,
+    /// Una conexión a Postgres sin uso durante este tiempo se cierra (`RT_DB_IDLE_S`, 300 s); cero las deja abiertas.
+    pub db_idle: Duration,
 }
 
 impl Default for Config {
@@ -97,6 +99,7 @@ impl Default for Config {
             retention_days: 90,
             ingest_memory: 64 << 20,
             ingest_wait: Duration::from_secs(5),
+            db_idle: Duration::from_secs(300),
         }
     }
 }
@@ -184,8 +187,9 @@ pub async fn start(store: Store, config: Config) -> Result<Running, rt_store::Er
     let mut tasks = Vec::new();
     let refresher = app.clone();
     tasks.push(tokio::spawn(async move {
-        let mut tick = tokio::time::interval(refresher.config.key_refresh);
-        tick.tick().await;
+        // A medio periodo de las alertas: si las dos tareas coinciden piden dos conexiones, y en reposo basta una.
+        let (every, offset) = (refresher.config.key_refresh, refresher.config.alerts_poll / 2);
+        let mut tick = tokio::time::interval_at(tokio::time::Instant::now() + every + offset, every);
         loop {
             tick.tick().await;
             if let Err(e) = refresher.refresh_keys().await {
@@ -215,6 +219,18 @@ pub async fn start(store: Store, config: Config) -> Result<Running, rt_store::Er
         }
     }));
     tasks.push(tokio::spawn(alerts::run(app.clone())));
+    if !app.config.db_idle.is_zero() {
+        // Tras un pico, las conexiones que sobran se cierran: cada una es un proceso de Postgres con su memoria.
+        let closer = app.clone();
+        tasks.push(tokio::spawn(async move {
+            let idle = closer.config.db_idle;
+            let mut tick = tokio::time::interval(idle.min(Duration::from_secs(60)));
+            loop {
+                tick.tick().await;
+                closer.store.close_idle(idle);
+            }
+        }));
+    }
     let replayer = app.clone();
     tasks.push(tokio::spawn(async move {
         let mut tick = tokio::time::interval(replayer.config.spool_retry);

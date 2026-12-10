@@ -14,6 +14,11 @@ use uuid::Uuid;
 static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
 
 pub const ADMIN_URL: &str = "postgres://rabbit:rabbit@127.0.0.1:7339/rabbit";
+
+/// El Postgres de las pruebas: el de `RT_TEST_DATABASE_URL` o, si no está, el de desarrollo.
+pub fn admin_url() -> String {
+    std::env::var("RT_TEST_DATABASE_URL").unwrap_or_else(|_| ADMIN_URL.into())
+}
 pub const KEY: &str = "0123456789abcdef0123456789abcdef";
 
 pub struct Server {

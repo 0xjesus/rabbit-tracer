@@ -1,7 +1,7 @@
 //! `rabbit-tracer`: servidor y comandos de administración.
 //!
 //! Configuración por variables de entorno:
-//! - `RT_DATABASE_URL` (obligatoria), `RT_DB_POOL` (8)
+//! - `RT_DATABASE_URL` (obligatoria), `RT_DB_POOL` (8), `RT_DB_IDLE_S` (300; 0 = no cerrar conexiones sin uso)
 //! - `RT_LISTEN` (127.0.0.1:7286), `RT_THREADS` (2), `RT_DATA_DIR` (./data)
 //! - `RT_QUEUE_ITEMS` (10000), `RT_QUEUE_BYTES` (67108864), `RT_BATCH_SIZE` (200), `RT_BATCH_WAIT_MS` (250)
 //! - `RT_METRICS_TOKEN` (sin valor: `/metrics` solo responde a peticiones locales directas), `RT_SPOOL_RETRY_S` (15)
@@ -36,7 +36,7 @@ const USAGE: &str = "uso:
   rabbit-tracer huella                                    filas y md5 de cada tabla, para comparar dos bases
   rabbit-tracer doctor                                    revisa la instalación sin cambiar nada
   rabbit-tracer healthcheck                               0 si /healthz responde (para Docker)
-  rabbit-tracer alert create <org>/<proyecto> <new_issue|regression|spike> <nombre> [umbral minutos]
+  rabbit-tracer alert create <org>/<proyecto> <new_issue|regression|spike> <nombre> [umbral minutos]   (en issue nueva y regresión: tope de avisos por ventana)
   rabbit-tracer alert recipient <id-regla> <webhook|email> <url o correo>
   rabbit-tracer alert test <id-regla>                     manda una alerta de prueba a sus destinatarios
   rabbit-tracer alert list";
@@ -60,6 +60,7 @@ fn config() -> Config {
         spool_dir: data.join("spool"),
         spool_retry: Duration::from_secs(env_or("RT_SPOOL_RETRY_S", 15u64).max(1)),
         retention_days: env_or("RT_RETENTION_DAYS", d.retention_days),
+        db_idle: Duration::from_secs(env_or("RT_DB_IDLE_S", d.db_idle.as_secs())),
         smtp_url: std::env::var("RT_SMTP_URL").ok().filter(|u| !u.is_empty()),
         email_from: std::env::var("RT_EMAIL_FROM").unwrap_or(d.email_from.clone()),
         alerts_allow_private: rt_server::env_flag(std::env::var("RT_ALERTS_ALLOW_PRIVATE").ok().as_deref()),
@@ -214,14 +215,16 @@ async fn run(args: Vec<String>) {
                 ));
             }
             let (threshold, window) = match (kind, rest) {
-                (&"spike", [t, w]) => (
+                // En un pico: eventos en la ventana. En issue nueva y regresión: tope de avisos por ventana.
+                (_, [t, w]) => (
                     t.parse().unwrap_or_else(|_| fail("el umbral debe ser un número")),
                     w.parse().unwrap_or_else(|_| fail("los minutos deben ser un número")),
                 ),
                 (&"spike", _) => {
                     fail("un pico necesita umbral y minutos: alert create org/proyecto spike nombre 50 10")
                 }
-                _ => (0, 0),
+                (_, []) => (0, 0),
+                _ => fail("umbral y minutos van juntos: alert create org/proyecto new_issue nombre 10 60"),
             };
             let store = connect().await;
             let project = project_id(&store, target).await;

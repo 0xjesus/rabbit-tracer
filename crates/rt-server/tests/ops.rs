@@ -139,17 +139,17 @@ async fn spooled_batches_are_replayed_soon() {
 /// Base vacía aparte (sin el semáforo del arnés: la prueba ya tiene el suyo).
 async fn empty_store() -> (rt_store::Store, String) {
     let db = format!("t_{}", uuid::Uuid::now_v7().simple());
-    let (client, conn) = tokio_postgres::connect(common::ADMIN_URL, tokio_postgres::NoTls)
+    let (client, conn) = tokio_postgres::connect(&common::admin_url(), tokio_postgres::NoTls)
         .await
         .unwrap();
     tokio::spawn(conn);
     client.batch_execute(&format!("CREATE DATABASE {db}")).await.unwrap();
-    let url = format!("{}/{db}", common::ADMIN_URL.rsplit_once('/').unwrap().0);
+    let url = format!("{}/{db}", common::admin_url().rsplit_once('/').unwrap().0);
     (rt_store::Store::connect(&url, 2).await.unwrap(), db)
 }
 
 async fn drop_db(db: &str) {
-    let (client, conn) = tokio_postgres::connect(common::ADMIN_URL, tokio_postgres::NoTls)
+    let (client, conn) = tokio_postgres::connect(&common::admin_url(), tokio_postgres::NoTls)
         .await
         .unwrap();
     tokio::spawn(conn);

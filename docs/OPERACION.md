@@ -47,7 +47,8 @@ mucho una vez por segundo).
 | `RT_DATABASE_URL` | (obligatoria) | Postgres de rabbit-tracer |
 | `RT_LISTEN` | `127.0.0.1:7286` | Dirección de escucha (con el compose, `127.0.0.1:$RT_PORT`) |
 | `RT_PUBLIC_URL` | `http://127.0.0.1:7286` | URL pública: DSN, ligas de las alertas, OAuth del MCP |
-| `RT_THREADS` / `RT_DB_POOL` | 2 / 8 | Hilos del servidor y conexiones a Postgres |
+| `RT_THREADS` / `RT_DB_POOL` | 2 / 8 | Hilos del servidor y conexiones a Postgres (como mucho) |
+| `RT_DB_IDLE_S` | 300 | Segundos sin uso tras los que una conexión a Postgres se cierra (0 = no cerrarlas) |
 | `RT_DATA_DIR` | `./data` | Spool de lotes pendientes (`/data` en la imagen) |
 | `RT_QUEUE_ITEMS` / `RT_QUEUE_BYTES` | 10,000 / 64 MB | Cola en memoria; llena, la ingesta responde 429 |
 | `RT_INGEST_MEMORY_MB` | 64 | Memoria para cuerpos de ingesta a la vez; lo que no cabe espera 5 s y recibe 429 |

@@ -1638,6 +1638,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "chrono",
+ "deadpool",
  "deadpool-postgres",
  "futures-util",
  "getrandom 0.3.4",

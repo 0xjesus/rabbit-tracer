@@ -1,5 +1,5 @@
 //! Envío de alertas (PLAN fase 5): toma las entregas pendientes y las manda por webhook (forma compatible con Slack,
-//! como los webhooks genéricos de GlitchTip) o por correo. Si falla, se reintenta con esperas crecientes.
+//! como los webhooks genéricos de GlitchTip; a la API de bots de Telegram, como `sendMessage`) o por correo. Si falla, se reintenta con esperas crecientes.
 
 use std::net::{IpAddr, SocketAddr};
 use std::sync::Arc;
@@ -225,11 +225,45 @@ fn slack_escape(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
+/// Límite de Telegram para el texto de un mensaje (4096); se deja margen para la marca de recorte.
+const TELEGRAM_MAX_CHARS: usize = 4000;
+
+/// Si el webhook es la API de bots de Telegram (`https://api.telegram.org/bot<token>/sendMessage?chat_id=<id>`),
+/// devuelve el `chat_id` y deja la URL sin la consulta: el chat va en el cuerpo. `None` si no es Telegram.
+fn telegram_chat(url: &mut reqwest::Url) -> Option<Result<String, String>> {
+    if url.host_str() != Some("api.telegram.org") {
+        return None;
+    }
+    let chat = url
+        .query_pairs()
+        .find(|(k, _)| k == "chat_id")
+        .map(|(_, v)| v.into_owned())
+        .filter(|v| !v.is_empty());
+    url.set_query(None);
+    Some(chat.ok_or_else(|| "al webhook de Telegram le falta ?chat_id=".to_string()))
+}
+
+/// Cuerpo para `sendMessage`: el mismo texto plano del correo, sin `parse_mode` (los textos vienen de eventos que
+/// manda cualquiera con el DSN, así que no se interpretan como formato), recortado al límite de Telegram.
+fn telegram_body(chat_id: &str, text: &str) -> Value {
+    let text = if text.chars().count() > TELEGRAM_MAX_CHARS {
+        let cut: String = text.chars().take(TELEGRAM_MAX_CHARS).collect();
+        format!("{cut}\n…")
+    } else {
+        text.to_string()
+    };
+    json!({"chat_id": chat_id, "text": text, "disable_web_page_preview": true})
+}
+
 async fn webhook(app: &App, d: &Delivery) -> Result<(), String> {
-    let url = reqwest::Url::parse(&d.target).map_err(|e| format!("URL inválida: {e}"))?;
+    let mut url = reqwest::Url::parse(&d.target).map_err(|e| format!("URL inválida: {e}"))?;
     if !matches!(url.scheme(), "http" | "https") {
         return Err("el webhook debe ser http o https".into());
     }
+    let body = match telegram_chat(&mut url) {
+        Some(chat) => telegram_body(&chat?, &plain_text(app, d)),
+        None => webhook_body(app, d),
+    };
     let host = url.host_str().ok_or("URL sin host")?.to_string();
     let port = url.port_or_known_default().unwrap_or(443);
     // Se resuelve aquí y se fija la dirección para que el DNS no pueda cambiarla entre la revisión y la conexión.
@@ -251,10 +285,11 @@ async fn webhook(app: &App, d: &Delivery) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     let r = client
         .post(url)
-        .json(&webhook_body(app, d))
+        .json(&body)
         .send()
         .await
-        .map_err(|e| format!("sin respuesta: {e}"))?;
+        // Sin la URL: la de Telegram lleva el token del bot y el error se guarda en la base.
+        .map_err(|e| format!("sin respuesta: {}", e.without_url()))?;
     if r.status().is_success() {
         Ok(())
     } else {
@@ -294,6 +329,28 @@ mod tests {
         for ip in ["1.1.1.1", "8.8.8.8", "2606:4700::1111", "64:ff9b::101:101"] {
             assert!(!private(ip.parse().unwrap()), "{ip}");
         }
+    }
+
+    #[test]
+    fn telegram_webhook_moves_the_chat_to_the_body() {
+        let mut url = reqwest::Url::parse("https://api.telegram.org/bot1:abc/sendMessage?chat_id=-4103").unwrap();
+        assert_eq!(telegram_chat(&mut url), Some(Ok("-4103".to_string())));
+        assert_eq!(url.as_str(), "https://api.telegram.org/bot1:abc/sendMessage");
+        let mut url = reqwest::Url::parse("https://api.telegram.org/bot1:abc/sendMessage").unwrap();
+        assert!(matches!(telegram_chat(&mut url), Some(Err(_))));
+        let mut url = reqwest::Url::parse("https://hooks.slack.com/x?chat_id=1").unwrap();
+        assert_eq!(telegram_chat(&mut url), None);
+        assert_eq!(url.query(), Some("chat_id=1"));
+    }
+
+    #[test]
+    fn telegram_text_is_plain_and_capped() {
+        let b = telegram_body("-1", "<b>hola</b>");
+        assert_eq!(b["text"], "<b>hola</b>");
+        assert!(b.get("parse_mode").is_none());
+        let long = "á".repeat(5000);
+        let b = telegram_body("-1", &long);
+        assert_eq!(b["text"].as_str().unwrap().chars().count(), TELEGRAM_MAX_CHARS + 2);
     }
 
     #[test]

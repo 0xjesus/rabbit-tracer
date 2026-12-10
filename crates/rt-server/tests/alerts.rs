@@ -134,6 +134,38 @@ async fn new_issue_and_regression_reach_the_webhook() {
     s.finish().await;
 }
 
+/// En `new_issue` y `regression`, umbral y minutos son un tope: como mucho `umbral` avisos por ventana, para que un
+/// despliegue roto que abre muchas issues a la vez no inunde el correo. Con 0 no hay tope (como antes).
+#[tokio::test]
+async fn new_issue_alerts_are_capped_per_window() {
+    let s = Server::start(config()).await;
+    let (url, seen) = receiver(vec![]).await;
+    rule(&s, "new_issue", 2, 60, &url).await;
+    for (n, kind) in [(1, "UnoError"), (2, "DosError"), (3, "TresError"), (4, "CuatroError")] {
+        send(&s, n, kind, "x").await;
+    }
+    let issues = wait_scalar(&s, "SELECT count(*) FROM issues", 4).await;
+    assert_eq!(issues, 4);
+    tokio::time::sleep(Duration::from_millis(600)).await;
+    let got = seen.lock().unwrap().clone();
+    assert_eq!(got.len(), 2, "tope de 2 por ventana: {got:?}");
+    s.finish().await;
+}
+
+#[tokio::test]
+async fn new_issue_cap_counts_issues_in_the_same_batch() {
+    let s = Server::start(config()).await;
+    let (url, seen) = receiver(vec![]).await;
+    rule(&s, "new_issue", 1, 60, &url).await;
+    // Tres issues nuevas a la vez (caen en el mismo lote de escritura): solo un aviso.
+    tokio::join!(send(&s, 1, "AError", "x"), send(&s, 2, "BError", "x"),);
+    send(&s, 3, "CError", "x").await;
+    wait_scalar(&s, "SELECT count(*) FROM issues", 3).await;
+    tokio::time::sleep(Duration::from_millis(600)).await;
+    assert_eq!(seen.lock().unwrap().len(), 1);
+    s.finish().await;
+}
+
 #[tokio::test]
 async fn spike_fires_once_per_window() {
     let s = Server::start(config()).await;

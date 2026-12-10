@@ -54,7 +54,11 @@ una prueba diferencial contra GlitchTip 6.2.6 (`crates/rt-grouping/tests/gt1_dif
 - Búsqueda de issues con `tsvector` en inglés (el mismo texto que arma GlitchTip) más trigramas.
 - Tokens de API guardados como sha256 más un prefijo para reconocerlos; los migrados se hashean al importar.
 - Postgres afinado para poca memoria (ver `deploy/docker/compose.yml`): `shared_buffers=32MB`, `max_connections=20`,
-  `work_mem=4MB`; la app usa un pool de hasta 8 conexiones.
+  `work_mem=4MB`, y sin lo que este uso no necesita: lanzador de replicación lógica
+  (`max_logical_replication_workers=0`), JIT (`jit=off`), los tres procesos de E/S de Postgres 18
+  (`io_method=sync`), replicación (`wal_level=minimal`, `max_wal_senders=0`, `max_replication_slots=0`) y más de un
+  trabajador de autovacuum (`autovacuum_max_workers=1`). En reposo quedan 5 procesos en lugar de 8. La app usa un
+  pool de hasta 8 conexiones y cierra las que llevan 5 minutos sin uso (`RT_DB_IDLE_S`): en reposo queda una.
 
 ## Divergencias intencionales respecto a GlitchTip 6.2.6 (PLAN 3.13)
 

@@ -35,14 +35,43 @@ services:
       - wal_buffers=1MB
       - -c
       - max_wal_size=256MB
+      # No hay replicación lógica: sobra su proceso lanzador.
+      - -c
+      - max_logical_replication_workers=0
+      # Sin JIT: una consulta cara no carga LLVM (decenas de MB por proceso) y aquí ninguna gana con él.
+      - -c
+      - jit=off
+      # Lecturas síncronas, como en Postgres 17: sin los tres procesos de E/S que Postgres 18 arranca por defecto.
+      - -c
+      - io_method=sync
+      # Sin réplicas ni respaldo por WAL (el respaldo es un volcado): el WAL lleva lo mínimo y no se reserva
+      # memoria para emisores ni ranuras de replicación.
+      - -c
+      - wal_level=minimal
+      - -c
+      - max_wal_senders=0
+      - -c
+      - max_replication_slots=0
+      # Un solo trabajador de autovacuum: cada uno puede usar `maintenance_work_mem`.
+      - -c
+      - autovacuum_max_workers=1
+      - -c
+      - autovacuum_worker_slots=2
+      # Después de una ráfaga el WAL vuelve a ocupar 32 MB en disco y no 80.
+      - -c
+      - min_wal_size=32MB
     volumes: [pg:/var/lib/postgresql]
     mem_limit: 192m
     pids_limit: 200
     security_opt: ["no-new-privileges:true"]
+    # Cada sondeo arranca un proceso en el contenedor: cada segundo mientras arranca y cada 30 s una vez sano
+    # (`start_interval` pide Docker 25 o posterior). Los mismos 150 s de tolerancia que antes, al arrancar y después.
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "${RT_PG_PORT:-8771}", "-U", "rabbit"]
-      interval: 5s
-      retries: 30
+      interval: 30s
+      retries: 5
+      start_period: 150s
+      start_interval: 1s
     network_mode: host
   rabbit-tracer:
     image: ${RT_IMAGE:-rabbit-tracer:latest}

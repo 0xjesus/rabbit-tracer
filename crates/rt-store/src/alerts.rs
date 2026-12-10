@@ -41,11 +41,21 @@ pub(crate) async fn enqueue(
         }
         n += tx
             .execute(
+                // Con umbral y minutos, la regla avisa de como mucho `threshold` issues por ventana (contando las del
+                // mismo lote en orden), para no inundar el correo; con 0 no hay tope.
                 "INSERT INTO deliveries (rule_id, recipient_id, issue_id, reason)
-                 SELECT r.id, rc.id, i.id, $2 FROM issues i
-                 JOIN alert_rules r ON r.project_id = i.project_id AND r.is_active AND r.kind = $2
-                 JOIN alert_recipients rc ON rc.rule_id = r.id
-                 WHERE i.id = ANY($1)",
+                 SELECT c.rule_id, rc.id, c.issue_id, $2 FROM (
+                     SELECT r.id AS rule_id, i.id AS issue_id, r.threshold, r.window_minutes,
+                            row_number() OVER (PARTITION BY r.id ORDER BY i.id) AS n
+                     FROM issues i
+                     JOIN alert_rules r ON r.project_id = i.project_id AND r.is_active AND r.kind = $2
+                     WHERE i.id = ANY($1)
+                 ) c
+                 JOIN alert_recipients rc ON rc.rule_id = c.rule_id
+                 WHERE c.threshold = 0 OR c.window_minutes = 0
+                    OR c.n + (SELECT count(DISTINCT d.issue_id) FROM deliveries d
+                              WHERE d.rule_id = c.rule_id AND d.reason = $2
+                                AND d.created > now() - make_interval(mins => c.window_minutes)) <= c.threshold",
                 &[&ids, &reason],
             )
             .await?;

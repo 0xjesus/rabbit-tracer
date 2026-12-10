@@ -54,6 +54,14 @@ impl TestDb {
         c.query_one(sql, &[]).await.unwrap().get(0)
     }
 
+    /// Una consulta sobre los procesos de Postgres de esta base (`$1` es su nombre), hecha desde fuera del pool.
+    pub async fn backends(&self, sql: &str) -> i64 {
+        let admin = std::env::var("RT_TEST_DATABASE_URL").unwrap_or_else(|_| ADMIN_URL.into());
+        let (client, conn) = tokio_postgres::connect(&admin, tokio_postgres::NoTls).await.unwrap();
+        tokio::spawn(conn);
+        client.query_one(sql, &[&self.name]).await.unwrap().get(0)
+    }
+
     pub async fn seed(&self) -> (i64, i64) {
         let org = self.store.create_organization("bench", "Bench").await.unwrap();
         let project = self

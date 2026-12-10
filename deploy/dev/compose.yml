@@ -22,13 +22,36 @@ services:
       - maintenance_work_mem=32MB
       - -c
       - default_toast_compression=lz4
+      # Como en producción: sin lanzador de replicación lógica, sin JIT, sin procesos de E/S, sin replicación
+      # y con un solo trabajador de autovacuum.
+      - -c
+      - max_logical_replication_workers=0
+      - -c
+      - jit=off
+      - -c
+      - io_method=sync
+      - -c
+      - wal_level=minimal
+      - -c
+      - max_wal_senders=0
+      - -c
+      - max_replication_slots=0
+      - -c
+      - autovacuum_max_workers=1
+      - -c
+      - autovacuum_worker_slots=2
+      - -c
+      - min_wal_size=32MB
     ports: ["127.0.0.1:7339:5432"]
     volumes: [pg:/var/lib/postgresql]
     mem_limit: 192m
+    # Cada segundo mientras arranca y cada 30 s una vez sano (`start_interval` pide Docker 25 o posterior).
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "rabbit"]
-      interval: 2s
-      retries: 30
+      interval: 30s
+      retries: 2
+      start_period: 60s
+      start_interval: 1s
 volumes:
   pg: {}
 networks:

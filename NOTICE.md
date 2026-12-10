@@ -1,7 +1,8 @@
 # Avisos de terceros
 
 rabbit-tracer porta comportamiento, consultas y datos de prueba de proyectos con licencia permisiva. Cada port se
-anota en la tabla de abajo con su origen. No se usa el nombre ni el logo de GlitchTip ni de Sentry.
+anota en la tabla de abajo con su origen. `LICENSE` (MIT) cubre el código de rabbit-tracer; las partes portadas
+conservan la licencia de su origen, cuyos textos están en `licenses/`. No se usa el nombre ni el logo de GlitchTip ni de Sentry.
 
 Fuentes prohibidas (no se copia código de ellas): `getsentry/sentry` actual, Relay, Symbolicator y `sentry-cli`
 actuales (FSL), Bugsink (PolyForm Shield) y Rustrak (AGPL-3.0). Ver `docs/referencia/D-competidores-protocolo-licencias.md`, sección 5.
